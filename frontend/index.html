@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Management System - Admin Dashboard">
+    <title>Dashboard | Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+    <!-- Mobile sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3Z" fill="currentColor" opacity="0.95"/>
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82Z" fill="currentColor" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="sidebar-brand-text">
+                        <span class="sidebar-brand-name">SMS Portal</span>
+                        <span class="sidebar-brand-sub">Student Management</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <p class="sidebar-nav-label">Main menu</p>
+                    <button class="nav-item active" data-section="dashboard-section">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-5h-6v5H4a1 1 0 0 1-1-1V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="nav-text">Dashboard</span>
+                    </button>
+                    <button class="nav-item" data-section="students-section">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-1a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="7" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M20 8v6M17 11h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="nav-text">Students</span>
+                    </button>
+                    <button class="nav-item" data-section="marks-section">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 11l2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-2.34-5.66" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 4v5h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="nav-text">Marks &amp; Grades</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar" id="user-avatar">A</div>
+                    <div class="sidebar-user-info">
+                        <p class="sidebar-user-name" id="user-name">Administrator</p>
+                        <p class="sidebar-user-role" id="user-role">Admin</p>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <span aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>Log out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-wrap">
+            <!-- Top header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </button>
+                    <div>
+                        <p class="topbar-breadcrumb" id="topbar-breadcrumb">Overview</p>
+                        <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-date" id="topbar-date"></div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- Global notification area -->
+                <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+                <!-- ==================== DASHBOARD SECTION ==================== -->
+                <section id="dashboard-section" class="page-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <div class="stat-icon stat-icon-blue">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                </div>
+                                <span class="stat-label">Total Students</span>
+                            </div>
+                            <p class="stat-value" id="stat-total-students">0</p>
+                            <p class="stat-meta">All registered students</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <div class="stat-icon stat-icon-green">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9 11 3 3L22 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                                <span class="stat-label">Active Students</span>
+                            </div>
+                            <p class="stat-value" id="stat-active-students">0</p>
+                            <p class="stat-meta">Currently enrolled</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <div class="stat-icon stat-icon-amber">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                </div>
+                                <span class="stat-label">Departments</span>
+                            </div>
+                            <p class="stat-value" id="stat-departments">0</p>
+                            <p class="stat-meta">Across all programs</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <div class="stat-icon stat-icon-rose">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                                <span class="stat-label">Average Score</span>
+                            </div>
+                            <p class="stat-value" id="stat-average-score">0%</p>
+                            <p class="stat-meta">Overall marks average</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel panel-span-2">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title">Recent Students</h2>
+                                    <p class="panel-subtitle">Latest student records added to the system</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="dashboard-view-all-btn">View all</button>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Reg. No.</th>
+                                            <th>Name</th>
+                                            <th>Department</th>
+                                            <th>Course</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-students-tbody">
+                                        <tr class="empty-row">
+                                            <td colspan="5">
+                                                <div class="empty-state">
+                                                    <p class="empty-state-title">No students yet</p>
+                                                    <p class="empty-state-text">Add your first student to see records here.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title">Quick Overview</h2>
+                                    <p class="panel-subtitle">System summary</p>
+                                </div>
+                            </div>
+                            <div class="overview-list">
+                                <div class="overview-item">
+                                    <span class="overview-label">Inactive students</span>
+                                    <span class="overview-value" id="stat-inactive-students">0</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span class="overview-label">Total courses</span>
+                                    <span class="overview-value" id="stat-courses">0</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span class="overview-label">Marks records</span>
+                                    <span class="overview-value" id="stat-marks-records">0</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span class="overview-label">System status</span>
+                                    <span class="overview-value status-pill status-pill-active" id="system-status-pill">Online</span>
+                                </div>
+                            </div>
+                            <div class="overview-note">
+                                <p class="overview-note-title">Tip</p>
+                                <p class="overview-note-text">Use the <strong>Students</strong> section to add, search, edit, or delete student records. Use <strong>Marks &amp; Grades</strong> to track academic performance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- ==================== STUDENTS SECTION ==================== -->
+                <section id="students-section" class="page-section">
+                    <div class="panel">
+                        <div class="panel-header panel-header-row">
+                            <div>
+                                <h2 class="panel-title">Student Records</h2>
+                                <p class="panel-subtitle">Manage student registrations, profiles, and details</p>
+                            </div>
+                            <button class="btn btn-primary" id="add-student-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                <span>Add Student</span>
+                            </button>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="search-wrap">
+                                <span class="search-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                </span>
+                                <input type="text" id="student-search" class="search-input" placeholder="Search by name or registration number..." aria-label="Search students by name or registration number">
+                                <button class="search-clear" id="search-clear-btn" type="button" aria-label="Clear search" style="display:none;">&times;</button>
+                            </div>
+                            <div class="toolbar-right">
+                                <span class="record-count" id="student-record-count">0 students</span>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="data-table data-table-students">
+                                <thead>
+                                    <tr>
+                                        <th>Reg. No.</th>
+                                        <th>Student Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Course</th>
+                                        <th>Year</th>
+                                        <th>Status</th>
+                                        <th class="th-actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-tbody">
+                                    <tr class="empty-row">
+                                        <td colspan="8">
+                                            <div class="empty-state">
+                                                <p class="empty-state-title">No students found</p>
+                                                <p class="empty-state-text">Click "Add Student" to create a new record.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MARKS SECTION ==================== -->
+                <section id="marks-section" class="page-section">
+                    <div class="marks-layout">
+                        <div class="panel">
+                            <div class="panel-header panel-header-row">
+                                <div>
+                                    <h2 class="panel-title">Marks &amp; Grades</h2>
+                                    <p class="panel-subtitle">Record and manage student academic performance</p>
+                                </div>
+                                <button class="btn btn-primary" id="add-marks-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                    <span>Add Marks</span>
+                                </button>
+                            </div>
+
+                            <div class="toolbar">
+                                <div class="filter-wrap">
+                                    <label for="marks-student-filter" class="filter-label">Filter by student</label>
+                                    <select id="marks-student-filter" class="form-input form-select filter-select">
+                                        <option value="">All students</option>
+                                    </select>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span class="record-count" id="marks-record-count">0 records</span>
+                                </div>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Reg. No.</th>
+                                            <th>Subject</th>
+                                            <th>Exam</th>
+                                            <th>Marks</th>
+                                            <th>Percentage</th>
+                                            <th>Grade</th>
+                                            <th class="th-actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="marks-tbody">
+                                        <tr class="empty-row">
+                                            <td colspan="8">
+                                                <div class="empty-state">
+                                                    <p class="empty-state-title">No marks records yet</p>
+                                                    <p class="empty-state-text">Add marks for a student to track their performance.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title">Performance Summary</h2>
+                                    <p class="panel-subtitle">Average score per student (from database)</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Reg. No.</th>
+                                            <th>Student</th>
+                                            <th>Avg. %</th>
+                                            <th>Records</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="performance-tbody">
+                                        <tr class="empty-row">
+                                            <td colspan="4">
+                                                <div class="empty-state small">
+                                                    <p class="empty-state-text">No performance data available.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="app-footer">
+                <p>&copy; 2026 Student Management System. Built with Java (Spring Boot), MySQL, HTML5, CSS3 &amp; JavaScript.</p>
+            </footer>
+        </div>
+    </div>
+    <!-- ==================== STUDENT MODAL (Add/Edit) ==================== -->
+    <div class="modal" id="student-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="student-modal-title">
+        <div class="modal-backdrop" id="student-modal-backdrop"></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <p class="modal-eyebrow">Student record</p>
+                    <h2 class="modal-title" id="student-modal-title">Add New Student</h2>
+                </div>
+                <button class="modal-close" id="student-modal-close" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="student-form-alert" class="alert alert-error" style="display:none;"></div>
+                <form id="student-form" novalidate>
+                    <input type="hidden" id="student-id">
+
+                    <div class="form-section-label">Personal Information</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="registrationNumber" class="form-label">Registration No. <span class="req">*</span></label>
+                            <input type="text" id="registrationNumber" class="form-input" placeholder="e.g. REG-2026-001" required>
+                            <p class="field-error" id="err-registrationNumber"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name <span class="req">*</span></label>
+                            <input type="text" id="firstName" class="form-input" placeholder="First name" required>
+                            <p class="field-error" id="err-firstName"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name <span class="req">*</span></label>
+                            <input type="text" id="lastName" class="form-input" placeholder="Last name" required>
+                            <p class="field-error" id="err-lastName"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail" class="form-label">Email Address <span class="req">*</span></label>
+                            <input type="email" id="studentEmail" class="form-input" placeholder="student@example.com" required>
+                            <p class="field-error" id="err-studentEmail"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="text" id="phone" class="form-input" placeholder="e.g. +91 9876543210">
+                            <p class="field-error" id="err-phone"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" class="form-input">
+                            <p class="field-error" id="err-dateOfBirth"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender" class="form-label">Gender</label>
+                            <select id="gender" class="form-input form-select">
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <p class="field-error" id="err-gender"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="status" class="form-label">Status</label>
+                            <select id="status" class="form-input form-select">
+                                <option value="ACTIVE">Active</option>
+                                <option value="INACTIVE">Inactive</option>
+                            </select>
+                            <p class="field-error" id="err-status"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-section-label">Academic Information</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="department" class="form-label">Department <span class="req">*</span></label>
+                            <input type="text" id="department" class="form-input" placeholder="e.g. Computer Science" required>
+                            <p class="field-error" id="err-department"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="course" class="form-label">Course <span class="req">*</span></label>
+                            <input type="text" id="course" class="form-input" placeholder="e.g. B.Sc Computer Science" required>
+                            <p class="field-error" id="err-course"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="yearOfStudy" class="form-label">Year of Study</label>
+                            <select id="yearOfStudy" class="form-input form-select">
+                                <option value="">Select year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                                <option value="5">5th Year</option>
+                            </select>
+                            <p class="field-error" id="err-yearOfStudy"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="enrollmentDate" class="form-label">Enrollment Date</label>
+                            <input type="date" id="enrollmentDate" class="form-input">
+                            <p class="field-error" id="err-enrollmentDate"></p>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea id="address" class="form-input form-textarea" rows="2" placeholder="Student address (optional)"></textarea>
+                            <p class="field-error" id="err-address"></p>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="student-cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="student-save-btn">
+                            <span class="btn-text">Save Student</span>
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== MARKS MODAL (Add/Edit) ==================== -->
+    <div class="modal" id="marks-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="marks-modal-title">
+        <div class="modal-backdrop" id="marks-modal-backdrop"></div>
+        <div class="modal-panel modal-panel-narrow">
+            <div class="modal-header">
+                <div>
+                    <p class="modal-eyebrow">Academic record</p>
+                    <h2 class="modal-title" id="marks-modal-title">Add Marks</h2>
+                </div>
+                <button class="modal-close" id="marks-modal-close" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="marks-form-alert" class="alert alert-error" style="display:none;"></div>
+                <form id="marks-form" novalidate>
+                    <input type="hidden" id="marks-id">
+
+                    <div class="form-grid">
+                        <div class="form-group form-group-full">
+                            <label for="marksStudentId" class="form-label">Student <span class="req">*</span></label>
+                            <select id="marksStudentId" class="form-input form-select" required>
+                                <option value="">Select a student</option>
+                            </select>
+                            <p class="field-error" id="err-marksStudentId"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject <span class="req">*</span></label>
+                            <input type="text" id="subject" class="form-input" placeholder="e.g. Data Structures" required>
+                            <p class="field-error" id="err-subject"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="examType" class="form-label">Exam Type <span class="req">*</span></label>
+                            <select id="examType" class="form-input form-select" required>
+                                <option value="">Select exam type</option>
+                                <option value="Midterm">Midterm</option>
+                                <option value="Final">Final</option>
+                                <option value="Quiz">Quiz</option>
+                                <option value="Assignment">Assignment</option>
+                                <option value="Lab">Lab</option>
+                                <option value="Project">Project</option>
+                            </select>
+                            <p class="field-error" id="err-examType"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="marksObtained" class="form-label">Marks Obtained <span class="req">*</span></label>
+                            <input type="number" id="marksObtained" class="form-input" placeholder="e.g. 85" min="0" step="0.01" required>
+                            <p class="field-error" id="err-marksObtained"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxMarks" class="form-label">Maximum Marks <span class="req">*</span></label>
+                            <input type="number" id="maxMarks" class="form-input" placeholder="e.g. 100" min="1" step="0.01" value="100" required>
+                            <p class="field-error" id="err-maxMarks"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="academicYear" class="form-label">Academic Year</label>
+                            <input type="text" id="academicYear" class="form-input" placeholder="e.g. 2025-2026">
+                            <p class="field-error" id="err-academicYear"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester" class="form-label">Semester</label>
+                            <select id="semester" class="form-input form-select">
+                                <option value="">Select semester</option>
+                                <option value="Semester 1">Semester 1</option>
+                                <option value="Semester 2">Semester 2</option>
+                                <option value="Semester 3">Semester 3</option>
+                                <option value="Semester 4">Semester 4</option>
+                                <option value="Semester 5">Semester 5</option>
+                                <option value="Semester 6">Semester 6</option>
+                                <option value="Semester 7">Semester 7</option>
+                                <option value="Semester 8">Semester 8</option>
+                            </select>
+                            <p class="field-error" id="err-semester"></p>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="remarks" class="form-label">Remarks</label>
+                            <textarea id="remarks" class="form-input form-textarea" rows="2" placeholder="Optional remarks"></textarea>
+                            <p class="field-error" id="err-remarks"></p>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="marks-cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="marks-save-btn">
+                            <span class="btn-text">Save Marks</span>
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+    <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-backdrop" id="confirm-modal-backdrop"></div>
+        <div class="modal-panel modal-panel-small">
+            <div class="modal-header">
+                <div class="confirm-header-wrap">
+                    <div class="confirm-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="1.7"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="modal-title" id="confirm-modal-title">Confirm Deletion</h2>
+                        <p class="confirm-subtitle" id="confirm-modal-message">Are you sure you want to delete this record? This action cannot be undone.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body modal-body-compact">
+                <div class="modal-footer modal-footer-compact">
+                    <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">
+                        <span class="btn-text">Delete</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
